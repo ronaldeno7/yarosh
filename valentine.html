@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+
+body{
+background:pink;
+text-align:center;
+font-family:Arial;
+overflow:hidden;
+}
+
+h1{
+margin-top:60px;
+font-size:40px;
+}
+
+button{
+padding:20px 40px;
+font-size:20px;
+margin:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yesBtn{
+background:green;
+color:white;
+}
+
+#noBtn{
+background:red;
+color:white;
+}
+
+#baby{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+}
+
+#baby img{
+width:220px;
+animation:shake 0.15s infinite;
+border-radius:20px;
+}
+
+#cry{
+font-size:35px;
+}
+
+@keyframes shake{
+0%{transform:translate(-2px,0);}
+50%{transform:translate(2px,0);}
+100%{transform:translate(-2px,0);}
+}
+
+#love{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+}
+
+#love img{
+width:60%;
+border-radius:20px;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{top:-10%;}
+100%{top:110%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<button id="yesBtn">YES</button>
+<button id="noBtn">NO</button>
+
+<div id="baby">
+<img src="baby.jpg">
+<div id="cry">😭 please say yes 😭</div>
+</div>
+
+<div id="love">
+<img src="love.jpg">
+<h2 style="animation:pop 1s infinite alternate;">
+Yaren ❤️ Deniz <br>
+Say YES and I'll score my next goal for you ⚽❤️
+</h2>
+</div>
+
+<script>
+
+let yes=document.getElementById("yesBtn");
+let no=document.getElementById("noBtn");
+let baby=document.getElementById("baby");
+let love=document.getElementById("love");
+
+let yesSize=1;
+let noSize=1;
+
+no.onclick=function(){
+
+baby.style.display="block";
+
+if(no.innerText=="NO"){
+noSize-=0.3;
+yesSize+=0.3;
+no.style.transform="scale("+noSize+")";
+yes.style.transform="scale("+yesSize+")";
+no.innerText="Better say YES 🥺";
+}
+
+else if(no.innerText.includes("Better")){
+noSize-=0.3;
+yesSize+=0.5;
+no.style.transform="scale("+noSize+")";
+yes.style.transform="scale("+yesSize+")";
+no.innerText="HEEEY 😭";
+}
+
+else{
+noSize-=0.2;
+yesSize+=1;
+no.style.transform="scale("+noSize+")";
+yes.style.transform="scale("+yesSize+")";
+yes.style.position="absolute";
+yes.style.top="0";
+yes.style.left="0";
+yes.style.width="100vw";
+yes.style.height="100vh";
+yes.style.fontSize="50px";
+}
+
+}
+
+yes.onclick=function(){
+
+baby.style.display="none";
+love.style.display="block";
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(heart);
+}
+
+}
+
+</script>
+
+</body>
+</html>
